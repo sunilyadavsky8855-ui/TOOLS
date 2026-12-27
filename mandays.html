@@ -38,6 +38,10 @@ header{background:linear-gradient(135deg,#102b50,#1769aa);color:white;padding:22
 .id{font-size:19px;font-weight:900;color:#142b55;overflow-wrap:anywhere;margin:7px 0 13px}
 .jobcard{font-size:15px;font-weight:800;color:#08734a;overflow-wrap:anywhere;margin:7px 0 14px}
 .code{font-size:13px;color:#34445c;overflow-wrap:anywhere;margin:6px 0 14px}
+.mr-box{margin:0 0 14px;background:#f5f8fc;padding:12px;border-radius:11px}
+.mr-status{display:inline-block;margin-top:7px;padding:7px 12px;border-radius:20px;font-size:13px;font-weight:800}
+.mr-yes{background:#dcfce7;color:#166534;border:1px solid #bbf7d0}
+.mr-no{background:#fff1e8;color:#c2410c;border:1px solid #fed7aa}
 .values{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .value{background:#f5f8fc;padding:12px;border-radius:11px}
 .value strong{display:block;font-size:17px;margin-top:6px;color:#142b55;overflow-wrap:anywhere}
@@ -68,7 +72,9 @@ header{background:linear-gradient(135deg,#102b50,#1769aa);color:white;padding:22
     <option value="">सभी पंचायतें</option>
   </select>
 
-  <input id="search" class="search" placeholder="PM Awas ID / Job Card / Work Code खोजें..." oninput="render()">
+  <input id="search" class="search"
+    placeholder="PM Awas ID / Job Card / Work Code खोजें..."
+    oninput="render()">
 
   <div class="controls">
     <button id="listBtn" class="active" onclick="setView('list')">☰ List</button>
@@ -85,7 +91,6 @@ header{background:linear-gradient(135deg,#102b50,#1769aa);color:white;padding:22
 <script>
 "use strict";
 
-/* नया Google Apps Script URL */
 const API_URL =
 "https://script.google.com/macros/s/AKfycbyLqqOXbWjYp4T5M57Tg2m-C384mry0nDEmq8tirZqCFu0Cgiw6aABdKF1-kaWbWGA4/exec";
 
@@ -102,25 +107,39 @@ function setStatus(message){
   document.getElementById("status").textContent = message;
 }
 
+/* =====================================
+   LOAD GOOGLE SHEET DATA
+===================================== */
+
 function loadData(){
+
   setStatus("Google Sheet से नया डेटा प्राप्त हो रहा है...");
   document.getElementById("records").innerHTML = "";
 
   if(requestTimer) clearTimeout(requestTimer);
-  if(requestScript) requestScript.remove();
+
+  if(requestScript){
+    requestScript.remove();
+    requestScript = null;
+  }
 
   const callback = "pmAwasCallback_" + Date.now();
   let completed = false;
 
   function finish(){
     if(completed) return false;
+
     completed = true;
+
     if(requestTimer) clearTimeout(requestTimer);
+
     delete window[callback];
+
     return true;
   }
 
   window[callback] = function(data){
+
     if(!finish()) return;
 
     if(!data || data.success !== true){
@@ -129,84 +148,141 @@ function loadData(){
     }
 
     allRecords = Array.isArray(data.records) ? data.records : [];
+
     loadPanchayatList();
     render();
 
     setStatus(
       "डेटा अपडेट: " + new Date().toLocaleString("hi-IN") +
-      " | कुल रिकॉर्ड: " + formatNumber(allRecords.length)
+      " | कुल रिकॉर्ड: " + formatNumber(allRecords.length) +
+      " | MR जारी: " + formatNumber(data.totalMRJari) +
+      " | MR निकालें: " + formatNumber(data.totalMRNikale)
     );
   };
 
   const script = document.createElement("script");
+
   requestScript = script;
-  script.src = API_URL + "?callback=" + encodeURIComponent(callback) + "&t=" + Date.now();
+
+  script.src =
+    API_URL +
+    "?callback=" + encodeURIComponent(callback) +
+    "&t=" + Date.now();
 
   script.onerror = function(){
+
     if(!finish()) return;
+
     setStatus("Connection Error: Apps Script URL या Deployment जांचें।");
   };
 
   requestTimer = setTimeout(function(){
+
     if(!finish()) return;
+
     setStatus("API Timeout: 20 सेकंड में डेटा नहीं आया।");
+
   },20000);
 
   document.body.appendChild(script);
 }
 
+/* =====================================
+   PANCHAYAT FILTER
+===================================== */
+
 function loadPanchayatList(){
+
   const select = document.getElementById("panchayatFilter");
   const previousValue = select.value;
 
   const panchayats = [...new Set(
-    allRecords.map(r => String(r.panchayat || "").trim()).filter(Boolean)
+    allRecords
+      .map(r => String(r.panchayat || "").trim())
+      .filter(Boolean)
   )].sort((a,b)=>a.localeCompare(b));
 
   select.innerHTML = "";
 
   const allOption = document.createElement("option");
+
   allOption.value = "";
   allOption.textContent = "सभी पंचायतें";
+
   select.appendChild(allOption);
 
   panchayats.forEach(name=>{
+
     const option = document.createElement("option");
+
     option.value = name;
     option.textContent = name;
+
     select.appendChild(option);
   });
 
-  select.value = panchayats.includes(previousValue) ? previousValue : "";
+  select.value = panchayats.includes(previousValue)
+    ? previousValue
+    : "";
 }
 
+/* =====================================
+   FILTER RECORDS
+===================================== */
+
 function getPanchayatRecords(){
-  const selected = document.getElementById("panchayatFilter").value;
+
+  const selected =
+    document.getElementById("panchayatFilter").value;
+
   return allRecords.filter(r =>
-    !selected || String(r.panchayat || "").trim() === selected
+    !selected ||
+    String(r.panchayat || "").trim() === selected
   );
 }
 
 function getFilteredRecords(){
-  const search = document.getElementById("search").value.trim().toLowerCase();
+
+  const search = document
+    .getElementById("search")
+    .value.trim().toLowerCase();
 
   return getPanchayatRecords().filter(r=>{
+
     return !search ||
       String(r.awasId || "").toLowerCase().includes(search) ||
       String(r.jobcard || "").toLowerCase().includes(search) ||
-      String(r.workCode || "").toLowerCase().includes(search);
+      String(r.workCode || "").toLowerCase().includes(search) ||
+      String(r.mrStatus || "").toLowerCase().includes(search);
+
   });
 }
 
+/* =====================================
+   VIEW
+===================================== */
+
 function setView(view){
+
   currentView = view;
-  document.getElementById("listBtn").classList.toggle("active",view==="list");
-  document.getElementById("gridBtn").classList.toggle("active",view==="grid");
+
+  document.getElementById("listBtn")
+    .classList.toggle("active",view==="list");
+
+  document.getElementById("gridBtn")
+    .classList.toggle("active",view==="grid");
+
   render();
 }
 
+/* =====================================
+   CREATE FIELD
+===================================== */
+
 function createField(labelText,valueText,className){
+
   const wrap = document.createElement("div");
+
   const label = document.createElement("div");
   label.className = "label";
   label.textContent = labelText;
@@ -216,17 +292,59 @@ function createField(labelText,valueText,className){
   value.textContent = valueText || "उपलब्ध नहीं";
 
   wrap.append(label,value);
+
   return wrap;
 }
 
+/* =====================================
+   CREATE MR STATUS
+===================================== */
+
+function createMRStatus(statusText){
+
+  const wrap = document.createElement("div");
+  wrap.className = "mr-box";
+
+  const label = document.createElement("div");
+  label.className = "label";
+  label.textContent = "MR STATUS";
+
+  const status = document.createElement("span");
+
+  status.className = "mr-status";
+
+  if(statusText === "अभी MR जारी है"){
+
+    status.classList.add("mr-yes");
+    status.textContent = "✓ अभी MR जारी है";
+
+  }else{
+
+    status.classList.add("mr-no");
+    status.textContent = "● MR निकाले";
+  }
+
+  wrap.append(label,status);
+
+  return wrap;
+}
+
+/* =====================================
+   RENDER DASHBOARD
+===================================== */
+
 function render(){
+
   const filtered = getFilteredRecords();
   const panchayatRecords = getPanchayatRecords();
+
   const container = document.getElementById("records");
   const selected = document.getElementById("panchayatFilter").value;
 
   container.innerHTML = "";
-  container.className = currentView === "grid" ? "grid" : "";
+
+  container.className =
+    currentView === "grid" ? "grid" : "";
 
   document.getElementById("total").textContent =
     formatNumber(panchayatRecords.length);
@@ -234,24 +352,40 @@ function render(){
   const totalMandays = panchayatRecords.reduce(
     (sum,r)=>sum+Number(r.mandays||0),0
   );
-  document.getElementById("mandays").textContent = formatNumber(totalMandays);
+
+  document.getElementById("mandays").textContent =
+    formatNumber(totalMandays);
 
   if(!filtered.length){
+
     const empty = document.createElement("div");
+
     empty.className = "empty";
     empty.textContent = "कोई PM Awas रिकॉर्ड नहीं मिला।";
+
     container.appendChild(empty);
+
     setStatus((selected || "सभी पंचायतें")+" | खोज परिणाम: 0");
+
     return;
   }
+
+  const mrJariCount = panchayatRecords.filter(
+    r=>r.mrStatus==="अभी MR जारी है"
+  ).length;
+
+  const mrNikaleCount = panchayatRecords.length - mrJariCount;
 
   setStatus(
     (selected || "सभी पंचायतें")+
     " | कुल रिकॉर्ड: "+formatNumber(panchayatRecords.length)+
+    " | MR जारी: "+formatNumber(mrJariCount)+
+    " | MR निकालें: "+formatNumber(mrNikaleCount)+
     " | दिखाई दे रहे हैं: "+formatNumber(filtered.length)
   );
 
   filtered.forEach((r,index)=>{
+
     const card = document.createElement("div");
     card.className = "card";
 
@@ -268,38 +402,77 @@ function render(){
 
     head.append(no,tag);
 
-    const awas = createField("PM Awas ID",r.awasId,"id");
-    const jobcard = createField("Job Card Number",r.jobcard,"jobcard");
-    const code = createField("Work Code",r.workCode,"code");
+    const awas = createField(
+      "PM Awas ID",
+      r.awasId,
+      "id"
+    );
+
+    const mrStatus = createMRStatus(
+      r.mrStatus || "MR निकाले"
+    );
+
+    const jobcard = createField(
+      "Job Card Number",
+      r.jobcard,
+      "jobcard"
+    );
+
+    const code = createField(
+      "Work Code",
+      r.workCode,
+      "code"
+    );
 
     const values = document.createElement("div");
     values.className = "values";
 
     const amount = document.createElement("div");
     amount.className = "value";
+
     const amountLabel = document.createElement("span");
     amountLabel.className = "label";
     amountLabel.textContent = "Sanction Amount";
+
     const amountStrong = document.createElement("strong");
     amountStrong.textContent = "₹"+formatNumber(r.sanction);
+
     amount.append(amountLabel,amountStrong);
 
     const days = document.createElement("div");
     days.className = "value";
+
     const daysLabel = document.createElement("span");
     daysLabel.className = "label";
     daysLabel.textContent = "Mandays";
+
     const daysStrong = document.createElement("strong");
     daysStrong.textContent = formatNumber(r.mandays);
+
     days.append(daysLabel,daysStrong);
 
     values.append(amount,days);
-    card.append(head,awas,jobcard,code,values);
+
+    card.append(
+      head,
+      awas,
+      mrStatus,
+      jobcard,
+      code,
+      values
+    );
+
     container.appendChild(card);
+
   });
 }
 
+/* =====================================
+   EXCEL DOWNLOAD
+===================================== */
+
 function downloadExcel(){
+
   const filtered = getFilteredRecords();
 
   if(!filtered.length){
@@ -313,20 +486,27 @@ function downloadExcel(){
   }
 
   const rows = filtered.map((r,index)=>({
+
     "SNo.":r.sno || index+1,
     "Panchayat":r.panchayat || "",
     "PM Awas ID":r.awasId || "",
+    "MR Status":r.mrStatus || "MR निकाले",
     "Job Card Number":r.jobcard || "",
     "Work Code":r.workCode || "",
     "Sanction Amount":Number(r.sanction||0),
     "Mandays":Number(r.mandays||0)
+
   }));
 
   const ws = XLSX.utils.json_to_sheet(rows);
+
   const wb = XLSX.utils.book_new();
+
   XLSX.utils.book_append_sheet(wb,ws,"PM Awas");
 
-  const selected = document.getElementById("panchayatFilter").value;
+  const selected =
+    document.getElementById("panchayatFilter").value;
+
   const fileName = selected
     ? "PM-Awas-"+selected+".xlsx"
     : "PM-Awas-All-Panchayat.xlsx";
@@ -334,7 +514,12 @@ function downloadExcel(){
   XLSX.writeFile(wb,fileName);
 }
 
+/* =====================================
+   START
+===================================== */
+
 loadData();
+
 </script>
 </body>
 </html>
