@@ -3,106 +3,178 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PMAY-G  Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#102b50">
+<title>PM AWAAS APP</title>
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
-  font-family:Arial,"Noto Sans Devanagari",sans-serif;
-  background:#f1f5f9;
-  color:#172033;
+ margin:0;
+ background:#f2f5fa;
+ color:#172033;
+ font-family:Arial,"Noto Sans Devanagari",sans-serif;
 }
 header{
-  background:linear-gradient(120deg,#142b55,#2463a8);
-  color:white;
-  padding:22px 15px;
-  text-align:center;
+ background:linear-gradient(135deg,#102b50,#1769aa);
+ color:white;
+ padding:22px 17px 25px;
+ border-radius:0 0 25px 25px;
 }
-header h1{margin:0;font-size:25px}
-header p{margin:8px 0 0}
-.container{max-width:1500px;margin:auto;padding:15px}
-.toolbar{
-  display:flex;gap:10px;flex-wrap:wrap;
-  align-items:center;margin-bottom:15px;
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 }
-button,.upload-btn{
-  border:0;padding:11px 15px;border-radius:7px;
-  color:white;font-weight:bold;cursor:pointer;
-  font-size:14px;display:inline-block;
+.logo{
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:1px;
 }
-button:hover,.upload-btn:hover{opacity:.88}
-.blue{background:#1769aa}
-.green{background:#16834b}
-.orange{background:#d97706}
-.purple{background:#7045a0}
-.dark{background:#334155}
-input,select{
-  padding:11px;border:1px solid #cbd5e1;
-  border-radius:7px;background:white;
-  min-width:160px;font-size:14px;
+.sub{font-size:12px;color:#d8e9ff;margin-top:5px}
+.refresh{
+ background:#ffffff20;
+ border:1px solid #ffffff55;
+ color:white;
+ border-radius:30px;
+ padding:10px 15px;
+ font-weight:bold;
 }
-input[type=file]{display:none}
-.cards{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
-  gap:12px;margin:15px 0;
+.stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-top:22px;
+}
+.stat{
+ background:#ffffff18;
+ border:1px solid #ffffff25;
+ padding:14px;
+ border-radius:15px;
+}
+.stat small{color:#d9eaff;font-size:12px}
+.stat h2{margin:8px 0 0;font-size:25px}
+.container{
+ max-width:1100px;
+ margin:auto;
+ padding:15px;
+}
+.search{
+ width:100%;
+ padding:15px;
+ border:1px solid #dbe3ef;
+ border-radius:13px;
+ font-size:15px;
+ outline:none;
+ background:white;
+}
+.controls{
+ display:flex;
+ gap:8px;
+ margin:13px 0;
+ flex-wrap:wrap;
+}
+.controls button,.controls select{
+ flex:1;
+ min-width:100px;
+ padding:11px;
+ border:1px solid #dce3ed;
+ border-radius:10px;
+ background:white;
+ font-weight:bold;
+ color:#334155;
+}
+.controls button.active{
+ background:#1769aa;
+ color:white;
+}
+#status{
+ font-size:12px;
+ color:#64748b;
+ margin:12px 2px;
+}
+#records{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:12px;
+}
+#records.grid{
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
 }
 .card{
-  background:white;padding:17px;border-radius:10px;
-  box-shadow:0 2px 8px #0000000c;
-  border-left:5px solid #2563eb;
+ background:white;
+ padding:16px;
+ border-radius:16px;
+ border:1px solid #e5eaf1;
+ box-shadow:0 3px 12px #142b5510;
 }
-.card small{color:#64748b;font-weight:bold}
-.card h2{margin:8px 0 0;font-size:25px}
-.panel{
-  background:white;padding:15px;border-radius:10px;
-  margin:15px 0;box-shadow:0 2px 8px #0000000c;
+.cardhead{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:13px;
 }
-.panel h3{margin-top:0}
-.filters{
-  display:flex;flex-wrap:wrap;gap:10px;
+.number{
+ background:#eaf2ff;
+ color:#1769aa;
+ padding:7px 11px;
+ border-radius:9px;
+ font-weight:bold;
 }
-table{
-  width:100%;border-collapse:collapse;
-  min-width:850px;font-size:13px;
+.id{
+ font-size:19px;
+ font-weight:900;
+ color:#142b55;
+ overflow-wrap:anywhere;
+ margin:7px 0 13px;
 }
-th{
-  background:#e8eef7;color:#1e3a5f;
-  position:sticky;top:0;z-index:1;
+.label{
+ font-size:11px;
+ color:#8290a5;
+ font-weight:bold;
+ text-transform:uppercase;
 }
-th,td{
-  padding:10px;border:1px solid #e2e8f0;
-  text-align:left;
+.code{
+ font-size:13px;
+ color:#34445c;
+ overflow-wrap:anywhere;
+ margin:6px 0 14px;
 }
-tr:nth-child(even){background:#f8fafc}
-.table-wrap{overflow:auto;max-height:600px}
-.badge{
-  background:#dcfce7;color:#166534;
-  padding:4px 8px;border-radius:20px;
+.values{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
 }
-.summary-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:10px;
+.value{
+ background:#f5f8fc;
+ padding:12px;
+ border-radius:11px;
 }
-.summary-item{
-  padding:12px;background:#f1f5f9;
-  border-radius:8px;font-weight:bold;
+.value strong{
+ display:block;
+ font-size:17px;
+ margin-top:6px;
+ color:#142b55;
 }
-.pagination{
-  display:flex;gap:10px;align-items:center;
-  justify-content:center;margin:15px 0;
+.empty{
+ background:white;
+ padding:30px;
+ border-radius:15px;
+ text-align:center;
+ color:#64748b;
+ grid-column:1/-1;
 }
-.pagination button{min-width:90px}
-#status{font-size:13px;color:#475569;margin:8px 0}
-footer{text-align:center;padding:20px;color:#64748b}
-@media(max-width:600px){
-  header h1{font-size:20px}
-  .toolbar>*{width:100%}
-  input,select{width:100%}
+.bottom{
+ text-align:center;
+ color:#94a3b8;
+ padding:25px 10px 35px;
+ font-size:12px;
+}
+@media(min-width:700px){
+ header{padding:25px 35px}
+ .container{padding:25px}
 }
 </style>
 </head>
@@ -110,607 +182,257 @@ footer{text-align:center;padding:20px;color:#64748b}
 <body>
 
 <header>
-  <h1>PMAY-G  DASHBOARD</h1>
-  <p>Janpad Panchayat Biaora | Rajgarh, Madhya Pradesh</p>
+ <div class="top">
+  <div>
+   <div class="logo">PM AWAAS</div>
+   <div class="sub">JANPAD PANCHAYAT BIAORA</div>
+  </div>
+  <button class="refresh" onclick="loadData()">↻ Refresh</button>
+ </div>
+
+ <div class="stats">
+  <div class="stat">
+   <small>कुल PM आवास</small>
+   <h2 id="total">0</h2>
+  </div>
+  <div class="stat">
+   <small>कुल Mandays</small>
+   <h2 id="mandays">0</h2>
+  </div>
+ </div>
 </header>
 
 <div class="container">
 
-  <div class="toolbar">
-    <button class="blue" onclick="loadOnlineData()">Refresh Data</button>
+ <input
+  id="search"
+  class="search"
+  placeholder="PM Awas ID / Work Code खोजें..."
+  oninput="render()"
+ >
 
-    <label class="upload-btn green">
-      Upload JSON
-      <input type="file" id="jsonFile" accept=".json" onchange="uploadJSON(event)">
-    </label>
+ <div class="controls">
+  <button id="listBtn" class="active" onclick="setView('list')">
+   ☰ List
+  </button>
 
-    <label class="upload-btn purple">
-      Excel to JSON
-      <input type="file" id="excelFile" accept=".xlsx,.xls" onchange="excelToJSON(event)">
-    </label>
+  <button id="gridBtn" onclick="setView('grid')">
+   ▦ Grid
+  </button>
 
-    <button class="orange" onclick="downloadExcel()">Download Excel</button>
-    <button class="dark" onclick="downloadCSV()">Download CSV</button>
-  </div>
+  <button onclick="downloadExcel()">
+   ↓ Excel
+  </button>
+ </div>
 
-  <div id="status">डेटा लोड किया जा रहा है...</div>
+ <div id="status">Google Sheet से डेटा लोड हो रहा है...</div>
 
-  <div class="cards">
-    <div class="card">
-      <small>कुल रिकॉर्ड</small>
-      <h2 id="totalRecords">0</h2>
-    </div>
-    <div class="card">
-      <small>कुल पंचायतें</small>
-      <h2 id="totalPanchayats">0</h2>
-    </div>
-    <div class="card">
-      <small>कुल कार्य कोड</small>
-      <h2 id="totalWorks">0</h2>
-    </div>
-    <div class="card">
-      <small>कुल मैनडेज</small>
-      <h2 id="totalMandays">0</h2>
-    </div>
-  </div>
-
-  <div class="panel">
-    <h3>डेटा फ़िल्टर</h3>
-    <div class="filters">
-      <select id="panchayatFilter" onchange="applyFilters()">
-        <option value="">सभी पंचायतें</option>
-      </select>
-
-      <input id="searchBox" type="text"
-        placeholder="Work Code / Job Card खोजें..."
-        oninput="applyFilters()">
-
-      <select id="pageSize" onchange="changePageSize()">
-        <option value="25">25 रिकॉर्ड</option>
-        <option value="50">50 रिकॉर्ड</option>
-        <option value="100">100 रिकॉर्ड</option>
-        <option value="250">250 रिकॉर्ड</option>
-        <option value="500">500 रिकॉर्ड</option>
-        <option value="1000">1000 रिकॉर्ड</option>
-      </select>
-    </div>
-  </div>
-
-  <div class="panel">
-    <h3>पंचायतवार रिकॉर्ड सारांश</h3>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>क्र.</th>
-            <th>पंचायत का नाम</th>
-            <th>कुल कार्य</th>
-            <th>कुल मैनडेज</th>
-          </tr>
-        </thead>
-        <tbody id="summaryBody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="panel">
-    <h3>सभी पंचायतों के कार्य विवरण</h3>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>क्र.</th>
-            <th>पंचायत</th>
-            <th>Work Code</th>
-            <th>Job Card Number</th>
-            <th>Mandays</th>
-          </tr>
-        </thead>
-        <tbody id="dataBody"></tbody>
-      </table>
-    </div>
-
-    <div class="pagination">
-      <button class="blue" onclick="previousPage()">पिछला</button>
-      <span id="pageInfo">Page 1</span>
-      <button class="blue" onclick="nextPage()">अगला</button>
-    </div>
-  </div>
+ <div id="records"></div>
 
 </div>
 
-<footer>
-  PMAY-G  Dashboard | Janpad Panchayat Biaora
-</footer>
+<div class="bottom">
+ PM AWAAS DASHBOARD | JANPAD PANCHAYAT BIAORA
+</div>
 
 <script>
-/* =========================================
-   GITHUB JSON FILE LINK
-   ========================================= */
 
-const JSON_URL =
-"https://raw.githubusercontent.com/sunilyadavsky8855-ui/TOOLS/main/data.json";
+/************************************************
+ GOOGLE APPS SCRIPT URL
+************************************************/
+
+const API_URL =
+"https://script.google.com/macros/s/AKfycbzvWMYZVwkMVKIE4i9Er4gaTiEQhKlWnic7W0b2g0nPwDNOhXI0_Ae3ffFRJss2UDhw/exec";
 
 let allRecords = [];
-let filteredRecords = [];
-let currentPage = 1;
-let pageSize = 25;
+let currentView = "list";
 
-/* =========================================
-   COMMON HELPERS
-   ========================================= */
-
-function clean(value){
-  if(value === null || value === undefined) return "";
-  return String(value).trim();
+function formatNumber(value){
+ return Number(value || 0).toLocaleString("en-IN");
 }
 
-function normalize(value){
-  return clean(value).replace(/\s+/g," ").toUpperCase();
-}
+function loadData(){
 
-function getField(row, names){
-  const keys = Object.keys(row || {});
-  for(const name of names){
-    const key = keys.find(k => normalize(k) === normalize(name));
-    if(key !== undefined && row[key] !== null && row[key] !== ""){
-      return row[key];
-    }
-  }
-  return "";
-}
+ document.getElementById("status").textContent =
+ "Google Sheet से नया डेटा प्राप्त हो रहा है...";
 
-function numberValue(value){
-  if(value === null || value === undefined || value === "") return 0;
-  const n = Number(String(value).replace(/,/g,"").trim());
-  return Number.isFinite(n) ? n : 0;
-}
+ const old = document.getElementById("apiScript");
+ if(old) old.remove();
 
-function setStatus(message){
-  document.getElementById("status").textContent = message;
-}
+ const callback = "pmAwasCallback";
 
-/* =========================================
-   LOAD ONLINE JSON
-   ========================================= */
+ window[callback] = function(data){
 
-async function loadOnlineData(){
-  setStatus("GitHub से डेटा लोड हो रहा है...");
-
-  try{
-    const url = JSON_URL + "?t=" + Date.now();
-    const response = await fetch(url);
-
-    if(!response.ok){
-      throw new Error("JSON file नहीं मिली: " + response.status);
-    }
-
-    const json = await response.json();
-
-    if(!Array.isArray(json.records)){
-      throw new Error("JSON में records array नहीं मिला");
-    }
-
-    allRecords = normalizeRecords(json.records);
-    currentPage = 1;
-    applyFilters();
-
-    setStatus(
-      "डेटा सफलतापूर्वक लोड हुआ | रिकॉर्ड: " +
-      allRecords.length +
-      " | Updated: " + (json.updated || "जानकारी उपलब्ध नहीं")
-    );
-
-  }catch(error){
-    setStatus("डेटा लोड नहीं हुआ: " + error.message);
-  }
-}
-
-/* =========================================
-   NORMALIZE RECORDS
-   ========================================= */
-
-function normalizeRecords(records){
-  return records.map(row => ({
-    panchayat: clean(getField(row,[
-      "panchayat","Panchayat","Panchayat Name","Gram Panchayat"
-    ])),
-    workCode: clean(getField(row,[
-      "workCode","Work Code","WorkCode","Work Code Number"
-    ])),
-    jcn: clean(getField(row,[
-      "jcn","JCN","Job Card Number","Jobcard No",
-      "Job Card No","Job Card","Registration No"
-    ])),
-    mandays: numberValue(getField(row,[
-      "mandays","Mandays","Mandays Generated","Total Mandays"
-    ]))
-  })).filter(row =>
-    row.panchayat || row.workCode || row.jcn
-  );
-}
-
-/* =========================================
-   UPLOAD JSON
-   ========================================= */
-
-function uploadJSON(event){
-  const file = event.target.files[0];
-  if(!file) return;
-
-  const reader = new FileReader();
-
-  reader.onload = function(e){
-    try{
-      const json = JSON.parse(e.target.result);
-      const records = Array.isArray(json) ? json : json.records;
-
-      if(!Array.isArray(records)){
-        throw new Error("records array नहीं मिला");
-      }
-
-      allRecords = normalizeRecords(records);
-      currentPage = 1;
-      applyFilters();
-
-      setStatus("JSON अपलोड सफल | रिकॉर्ड: " + allRecords.length);
-
-    }catch(error){
-      alert("JSON फ़ाइल में त्रुटि: " + error.message);
-    }
-  };
-
-  reader.readAsText(file);
-  event.target.value = "";
-}
-
-/* =========================================
-   EXCEL TO JSON
-   ========================================= */
-
-function excelToJSON(event){
-  const file = event.target.files[0];
-  if(!file) return;
-
-  if(typeof XLSX === "undefined"){
-    alert("Excel लाइब्रेरी लोड नहीं हुई। इंटरनेट कनेक्शन जांचें।");
-    event.target.value = "";
-    return;
+  if(!data || !data.success){
+   document.getElementById("status").textContent =
+   "डेटा प्राप्त नहीं हुआ। Apps Script जांचें।";
+   return;
   }
 
-  setStatus("Excel पढ़ी जा रही है...");
+  allRecords = Array.isArray(data.records)
+   ? data.records : [];
 
-  const reader = new FileReader();
+  document.getElementById("status").textContent =
+   "डेटा अपडेट: " + new Date().toLocaleString("hi-IN") +
+   " | कुल रिकॉर्ड: " + formatNumber(allRecords.length);
 
-  reader.onload = function(e){
-    try{
-      const workbook = XLSX.read(e.target.result,{type:"array"});
-
-      const sheetName = workbook.SheetNames[0];
-      const worksheet = workbook.Sheets[sheetName];
-
-      const rows = XLSX.utils.sheet_to_json(worksheet,{
-        defval:""
-      });
-
-      if(!rows.length){
-        throw new Error("Excel शीट खाली है");
-      }
-
-      const records = normalizeRecords(rows);
-
-      if(!records.length){
-        throw new Error("आवश्यक कॉलम नहीं मिले");
-      }
-
-      const jsonData = {
-        title:"PMAY-G TONKA Dashboard",
-        updated:new Date().toISOString(),
-        totalRecords:records.length,
-        records:records
-      };
-
-      const blob = new Blob(
-        [JSON.stringify(jsonData,null,2)],
-        {type:"application/json"}
-      );
-
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-
-      a.href = url;
-      a.download = "data.json";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-
-      URL.revokeObjectURL(url);
-
-      allRecords = records;
-      currentPage = 1;
-      applyFilters();
-
-      setStatus(
-        "Excel से JSON तैयार | कुल रिकॉर्ड: " + records.length +
-        " | डाउनलोड हुई data.json को GitHub में बदलें।"
-      );
-
-      alert(
-        "Excel से JSON तैयार हो गई है।\n\n" +
-        "data.json डाउनलोड हुई है। इसे GitHub के TOOLS रिपॉजिटरी में पुरानी data.json की जगह अपलोड करें।"
-      );
-
-    }catch(error){
-      alert("Excel कन्वर्जन में त्रुटि: " + error.message);
-      setStatus("Excel कन्वर्जन असफल");
-    }
-  };
-
-  reader.readAsArrayBuffer(file);
-  event.target.value = "";
-}
-
-/* =========================================
-   FILTERS
-   ========================================= */
-
-function fillPanchayatFilter(){
-  const select = document.getElementById("panchayatFilter");
-  const previous = select.value;
-
-  const panchayats = [...new Set(
-    allRecords.map(r => r.panchayat).filter(Boolean)
-  )].sort((a,b)=>a.localeCompare(b));
-
-  select.innerHTML = '<option value="">सभी पंचायतें</option>';
-
-  panchayats.forEach(name=>{
-    const option = document.createElement("option");
-    option.value = name;
-    option.textContent = name;
-    select.appendChild(option);
-  });
-
-  if(panchayats.includes(previous)){
-    select.value = previous;
-  }
-}
-
-function applyFilters(){
-  fillPanchayatFilter();
-
-  const panchayat = document.getElementById("panchayatFilter").value;
-  const search = normalize(document.getElementById("searchBox").value);
-
-  filteredRecords = allRecords.filter(row=>{
-    const matchPanchayat =
-      !panchayat || row.panchayat === panchayat;
-
-    const matchSearch =
-      !search ||
-      normalize(row.panchayat).includes(search) ||
-      normalize(row.workCode).includes(search) ||
-      normalize(row.jcn).includes(search);
-
-    return matchPanchayat && matchSearch;
-  });
-
-  currentPage = 1;
-  renderDashboard();
-}
-
-function changePageSize(){
-  pageSize = Number(document.getElementById("pageSize").value);
-  currentPage = 1;
-  renderDashboard();
-}
-
-/* =========================================
-   DASHBOARD SUMMARY
-   ========================================= */
-
-function renderDashboard(){
-  const panchayats = new Set(
-    allRecords.map(r=>normalize(r.panchayat)).filter(Boolean)
-  );
+  document.getElementById("total").textContent =
+   formatNumber(allRecords.length);
 
   const totalMandays = allRecords.reduce(
-    (sum,r)=>sum+r.mandays,0
+   (sum,r)=>sum + Number(r.mandays || 0),0
   );
 
-  document.getElementById("totalRecords").textContent =
-    allRecords.length.toLocaleString("en-IN");
+  document.getElementById("mandays").textContent =
+   formatNumber(totalMandays);
 
-  document.getElementById("totalPanchayats").textContent =
-    panchayats.size.toLocaleString("en-IN");
+  render();
 
-  document.getElementById("totalWorks").textContent =
-    new Set(allRecords.map(r=>r.workCode).filter(Boolean)).size
-      .toLocaleString("en-IN");
+  delete window[callback];
+ };
 
-  document.getElementById("totalMandays").textContent =
-    totalMandays.toLocaleString("en-IN");
+ const script = document.createElement("script");
+ script.id = "apiScript";
+ script.src = API_URL +
+  "?callback=" + callback +
+  "&t=" + Date.now();
 
-  renderPanchayatSummary();
-  renderDataTable();
+ script.onerror = function(){
+  document.getElementById("status").textContent =
+   "Connection Error: Apps Script URL या Deployment जांचें।";
+  delete window[callback];
+ };
+
+ document.body.appendChild(script);
 }
 
-/* =========================================
-   PANCHAYAT SUMMARY
-   ========================================= */
+function setView(view){
 
-function renderPanchayatSummary(){
-  const map = new Map();
+ currentView = view;
 
-  filteredRecords.forEach(row=>{
-    const name = row.panchayat || "नाम उपलब्ध नहीं";
+ document.getElementById("listBtn")
+  .classList.toggle("active",view==="list");
 
-    if(!map.has(name)){
-      map.set(name,{works:0,mandays:0});
-    }
+ document.getElementById("gridBtn")
+  .classList.toggle("active",view==="grid");
 
-    const item = map.get(name);
-    item.works++;
-    item.mandays += row.mandays;
-  });
+ document.getElementById("records")
+  .classList.toggle("grid",view==="grid");
 
-  const tbody = document.getElementById("summaryBody");
-  tbody.innerHTML = "";
-
-  let i = 1;
-
-  [...map.entries()]
-    .sort((a,b)=>a[0].localeCompare(b[0]))
-    .forEach(([name,item])=>{
-      const tr = document.createElement("tr");
-
-      addCell(tr,i++);
-      addCell(tr,name);
-      addCell(tr,item.works.toLocaleString("en-IN"));
-      addCell(tr,item.mandays.toLocaleString("en-IN"));
-
-      tbody.appendChild(tr);
-    });
-
-  if(!map.size){
-    tbody.innerHTML =
-      '<tr><td colspan="4">कोई रिकॉर्ड नहीं मिला</td></tr>';
-  }
+ render();
 }
 
-/* =========================================
-   DATA TABLE + PAGINATION
-   ========================================= */
+function render(){
 
-function renderDataTable(){
-  const tbody = document.getElementById("dataBody");
-  tbody.innerHTML = "";
+ const search = document.getElementById("search")
+  .value.trim().toLowerCase();
 
-  const totalPages = Math.max(
-    1,Math.ceil(filteredRecords.length/pageSize)
-  );
+ const filtered = allRecords.filter(r =>
+  String(r.awasId || "").toLowerCase().includes(search) ||
+  String(r.workCode || "").toLowerCase().includes(search)
+ );
 
-  if(currentPage > totalPages) currentPage = totalPages;
+ const container = document.getElementById("records");
+ container.innerHTML = "";
 
-  const start = (currentPage-1)*pageSize;
-  const pageData = filteredRecords.slice(start,start+pageSize);
+ container.className = currentView==="grid" ? "grid" : "";
 
-  pageData.forEach((row,index)=>{
-    const tr = document.createElement("tr");
+ if(!filtered.length){
+  container.innerHTML =
+   '<div class="empty">कोई PM Awas रिकॉर्ड नहीं मिला</div>';
+  return;
+ }
 
-    addCell(tr,start+index+1);
-    addCell(tr,row.panchayat);
-    addCell(tr,row.workCode);
-    addCell(tr,row.jcn);
-    addCell(tr,row.mandays.toLocaleString("en-IN"));
+ filtered.forEach((r,index)=>{
 
-    tbody.appendChild(tr);
-  });
+  const card = document.createElement("div");
+  card.className = "card";
 
-  if(!pageData.length){
-    tbody.innerHTML =
-      '<tr><td colspan="5">कोई रिकॉर्ड नहीं मिला</td></tr>';
-  }
+  const head = document.createElement("div");
+  head.className = "cardhead";
 
-  document.getElementById("pageInfo").textContent =
-    "Page " + currentPage + " / " + totalPages +
-    " | कुल रिकॉर्ड: " + filteredRecords.length.toLocaleString("en-IN");
+  const no = document.createElement("span");
+  no.className = "number";
+  no.textContent = "PM Awas #" + (r.sno || index+1);
+
+  head.appendChild(no);
+
+  const idLabel = document.createElement("div");
+  idLabel.className = "label";
+  idLabel.textContent = "PM Awas ID";
+
+  const id = document.createElement("div");
+  id.className = "id";
+  id.textContent = r.awasId || "ID उपलब्ध नहीं";
+
+  const codeLabel = document.createElement("div");
+  codeLabel.className = "label";
+  codeLabel.textContent = "Work Code";
+
+  const code = document.createElement("div");
+  code.className = "code";
+  code.textContent = r.workCode || "-";
+
+  const values = document.createElement("div");
+  values.className = "values";
+
+  const amount = document.createElement("div");
+  amount.className = "value";
+  amount.innerHTML =
+   '<span class="label">Sanction Amount</span>';
+
+  const amountStrong = document.createElement("strong");
+  amountStrong.textContent =
+   "₹" + formatNumber(r.sanction);
+  amount.appendChild(amountStrong);
+
+  const days = document.createElement("div");
+  days.className = "value";
+  days.innerHTML =
+   '<span class="label">Mandays</span>';
+
+  const daysStrong = document.createElement("strong");
+  daysStrong.textContent = formatNumber(r.mandays);
+  days.appendChild(daysStrong);
+
+  values.appendChild(amount);
+  values.appendChild(days);
+
+  card.appendChild(head);
+  card.appendChild(idLabel);
+  card.appendChild(id);
+  card.appendChild(codeLabel);
+  card.appendChild(code);
+  card.appendChild(values);
+
+  container.appendChild(card);
+ });
 }
-
-function addCell(tr,value){
-  const td = document.createElement("td");
-  td.textContent = value === undefined ? "" : value;
-  tr.appendChild(td);
-}
-
-function previousPage(){
-  if(currentPage > 1){
-    currentPage--;
-    renderDataTable();
-  }
-}
-
-function nextPage(){
-  const totalPages = Math.max(
-    1,Math.ceil(filteredRecords.length/pageSize)
-  );
-
-  if(currentPage < totalPages){
-    currentPage++;
-    renderDataTable();
-  }
-}
-
-/* =========================================
-   DOWNLOAD EXCEL
-   ========================================= */
 
 function downloadExcel(){
-  if(!filteredRecords.length){
-    alert("डाउनलोड करने के लिए डेटा उपलब्ध नहीं है");
-    return;
-  }
 
-  const worksheet = XLSX.utils.json_to_sheet(
-    filteredRecords.map(r=>({
-      "Panchayat Name":r.panchayat,
-      "Work Code":r.workCode,
-      "Job Card Number":r.jcn,
-      "Mandays":r.mandays
-    }))
-  );
+ if(!allRecords.length){
+  alert("डेटा उपलब्ध नहीं है");
+  return;
+ }
 
-  const workbook = XLSX.utils.book_new();
+ const rows = allRecords.map((r,i)=>({
+  "SNo.":r.sno || i+1,
+  "PM Awas ID":r.awasId,
+  "Work Code":r.workCode,
+  "Sanction Amount":r.sanction,
+  "Mandays":r.mandays
+ }));
 
-  XLSX.utils.book_append_sheet(
-    workbook,worksheet,"PMAY-G Data"
-  );
+ const ws = XLSX.utils.json_to_sheet(rows);
+ const wb = XLSX.utils.book_new();
 
-  XLSX.writeFile(workbook,"PMAY-G-Dashboard.xlsx");
+ XLSX.utils.book_append_sheet(wb,ws,"PM Awas");
+
+ XLSX.writeFile(wb,"PM-Awas-Dashboard.xlsx");
 }
 
-/* =========================================
-   DOWNLOAD CSV
-   ========================================= */
-
-function downloadCSV(){
-  if(!filteredRecords.length){
-    alert("डाउनलोड करने के लिए डेटा उपलब्ध नहीं है");
-    return;
-  }
-
-  const rows = [
-    ["Panchayat Name","Work Code","Job Card Number","Mandays"],
-    ...filteredRecords.map(r=>[
-      r.panchayat,r.workCode,r.jcn,r.mandays
-    ])
-  ];
-
-  const csv = "\uFEFF" + rows.map(row=>
-    row.map(value=>
-      '"' + String(value ?? "").replace(/"/g,'""') + '"'
-    ).join(",")
-  ).join("\n");
-
-  const blob = new Blob([csv],{
-    type:"text/csv;charset=utf-8;"
-  });
-
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = "PMAY-G-Dashboard.csv";
-  a.click();
-
-  URL.revokeObjectURL(url);
-}
-
-/* =========================================
-   START
-   ========================================= */
-
-loadOnlineData();
+loadData();
 
 </script>
 </body>
