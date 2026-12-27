@@ -5,35 +5,46 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#102b50">
-<title>PM AWAAS APP</title>
+<title>PM AWAAS APP - Panchayat Wise</title>
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  background:#f2f5fa;
  color:#172033;
  font-family:Arial,"Noto Sans Devanagari",sans-serif;
 }
+
 header{
  background:linear-gradient(135deg,#102b50,#1769aa);
  color:white;
  padding:22px 17px 25px;
  border-radius:0 0 25px 25px;
 }
+
 .top{
  display:flex;
  justify-content:space-between;
  align-items:center;
+ gap:10px;
 }
+
 .logo{
  font-size:23px;
  font-weight:900;
  letter-spacing:1px;
 }
-.sub{font-size:12px;color:#d8e9ff;margin-top:5px}
+
+.sub{
+ font-size:12px;
+ color:#d8e9ff;
+ margin-top:5px;
+}
+
 .refresh{
  background:#ffffff20;
  border:1px solid #ffffff55;
@@ -41,27 +52,48 @@ header{
  border-radius:30px;
  padding:10px 15px;
  font-weight:bold;
+ cursor:pointer;
 }
+
 .stats{
  display:grid;
  grid-template-columns:1fr 1fr;
  gap:12px;
  margin-top:22px;
 }
+
 .stat{
  background:#ffffff18;
  border:1px solid #ffffff25;
  padding:14px;
  border-radius:15px;
 }
-.stat small{color:#d9eaff;font-size:12px}
-.stat h2{margin:8px 0 0;font-size:25px}
+
+.stat small{
+ color:#d9eaff;
+ font-size:12px;
+}
+
+.stat h2{
+ margin:8px 0 0;
+ font-size:25px;
+}
+
 .container{
  max-width:1100px;
  margin:auto;
  padding:15px;
 }
-.search{
+
+.panchayat-label{
+ display:block;
+ font-size:13px;
+ font-weight:bold;
+ color:#334155;
+ margin:5px 0 8px;
+}
+
+.search,.panchayat-select{
  width:100%;
  padding:15px;
  border:1px solid #dbe3ef;
@@ -69,40 +101,54 @@ header{
  font-size:15px;
  outline:none;
  background:white;
+ color:#172033;
 }
+
+.panchayat-select{
+ margin-bottom:12px;
+ font-weight:bold;
+}
+
 .controls{
  display:flex;
  gap:8px;
  margin:13px 0;
  flex-wrap:wrap;
 }
-.controls button,.controls select{
+
+.controls button{
  flex:1;
- min-width:100px;
+ min-width:90px;
  padding:11px;
  border:1px solid #dce3ed;
  border-radius:10px;
  background:white;
  font-weight:bold;
  color:#334155;
+ cursor:pointer;
 }
+
 .controls button.active{
  background:#1769aa;
  color:white;
 }
+
 #status{
  font-size:12px;
  color:#64748b;
  margin:12px 2px;
 }
+
 #records{
  display:grid;
  grid-template-columns:1fr;
  gap:12px;
 }
+
 #records.grid{
  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
 }
+
 .card{
  background:white;
  padding:16px;
@@ -110,19 +156,33 @@ header{
  border:1px solid #e5eaf1;
  box-shadow:0 3px 12px #142b5510;
 }
+
 .cardhead{
  display:flex;
  justify-content:space-between;
  align-items:center;
  margin-bottom:13px;
+ gap:10px;
 }
+
 .number{
  background:#eaf2ff;
  color:#1769aa;
  padding:7px 11px;
  border-radius:9px;
  font-weight:bold;
+ font-size:12px;
 }
+
+.panchayat-tag{
+ background:#e8f7ee;
+ color:#168044;
+ padding:6px 10px;
+ border-radius:20px;
+ font-size:11px;
+ font-weight:bold;
+}
+
 .id{
  font-size:19px;
  font-weight:900;
@@ -130,34 +190,41 @@ header{
  overflow-wrap:anywhere;
  margin:7px 0 13px;
 }
+
 .label{
  font-size:11px;
  color:#8290a5;
  font-weight:bold;
  text-transform:uppercase;
 }
+
 .code{
  font-size:13px;
  color:#34445c;
  overflow-wrap:anywhere;
  margin:6px 0 14px;
 }
+
 .values{
  display:grid;
  grid-template-columns:1fr 1fr;
  gap:10px;
 }
+
 .value{
  background:#f5f8fc;
  padding:12px;
  border-radius:11px;
 }
+
 .value strong{
  display:block;
  font-size:17px;
  margin-top:6px;
  color:#142b55;
+ overflow-wrap:anywhere;
 }
+
 .empty{
  background:white;
  padding:30px;
@@ -166,12 +233,14 @@ header{
  color:#64748b;
  grid-column:1/-1;
 }
+
 .bottom{
  text-align:center;
  color:#94a3b8;
  padding:25px 10px 35px;
  font-size:12px;
 }
+
 @media(min-width:700px){
  header{padding:25px 35px}
  .container{padding:25px}
@@ -187,6 +256,7 @@ header{
    <div class="logo">PM AWAAS</div>
    <div class="sub">JANPAD PANCHAYAT BIAORA</div>
   </div>
+
   <button class="refresh" onclick="loadData()">↻ Refresh</button>
  </div>
 
@@ -195,6 +265,7 @@ header{
    <small>कुल PM आवास</small>
    <h2 id="total">0</h2>
   </div>
+
   <div class="stat">
    <small>कुल Mandays</small>
    <h2 id="mandays">0</h2>
@@ -204,6 +275,19 @@ header{
 
 <div class="container">
 
+ <label class="panchayat-label" for="panchayatFilter">
+  ग्राम पंचायत चुनें
+ </label>
+
+ <select
+  id="panchayatFilter"
+  class="panchayat-select"
+  onchange="render()">
+
+  <option value="">सभी पंचायतें</option>
+
+ </select>
+
  <input
   id="search"
   class="search"
@@ -212,20 +296,27 @@ header{
  >
 
  <div class="controls">
-  <button id="listBtn" class="active" onclick="setView('list')">
+
+  <button id="listBtn"
+   class="active"
+   onclick="setView('list')">
    ☰ List
   </button>
 
-  <button id="gridBtn" onclick="setView('grid')">
+  <button id="gridBtn"
+   onclick="setView('grid')">
    ▦ Grid
   </button>
 
   <button onclick="downloadExcel()">
    ↓ Excel
   </button>
+
  </div>
 
- <div id="status">Google Sheet से डेटा लोड हो रहा है...</div>
+ <div id="status">
+  Google Sheet से डेटा लोड हो रहा है...
+ </div>
 
  <div id="records"></div>
 
@@ -237,74 +328,227 @@ header{
 
 <script>
 
-/************************************************
- GOOGLE APPS SCRIPT URL
-************************************************/
+/* =========================================
+   GOOGLE APPS SCRIPT WEB APP URL
+========================================= */
 
 const API_URL =
 "https://script.google.com/macros/s/AKfycbxEbCC5JDQZ5TvgOz-bEtWoXMF8q0BrGEEJjV0wXRIP7y50S2zQmbz2M2H2ZIjPXGlr/exec";
 
+
 let allRecords = [];
 let currentView = "list";
+let requestTimer = null;
+
+
+/* =========================================
+   NUMBER FORMAT
+========================================= */
 
 function formatNumber(value){
+
  return Number(value || 0).toLocaleString("en-IN");
+
 }
+
+
+/* =========================================
+   LOAD DATA FROM GOOGLE SHEET
+========================================= */
 
 function loadData(){
 
- document.getElementById("status").textContent =
+ const status = document.getElementById("status");
+
+ status.textContent =
  "Google Sheet से नया डेटा प्राप्त हो रहा है...";
 
- const old = document.getElementById("apiScript");
- if(old) old.remove();
+ document.getElementById("records").innerHTML = "";
 
- const callback = "pmAwasCallback";
+ const oldScript = document.getElementById("apiScript");
+
+ if(oldScript){
+  oldScript.remove();
+ }
+
+ if(requestTimer){
+  clearTimeout(requestTimer);
+ }
+
+ const callback =
+ "pmAwasCallback_" + Date.now();
+
+ let completed = false;
 
  window[callback] = function(data){
 
+  if(completed) return;
+
+  completed = true;
+
+  clearTimeout(requestTimer);
+
+  delete window[callback];
+
   if(!data || !data.success){
-   document.getElementById("status").textContent =
+
+   status.textContent =
    "डेटा प्राप्त नहीं हुआ। Apps Script जांचें।";
+
    return;
   }
 
   allRecords = Array.isArray(data.records)
-   ? data.records : [];
+   ? data.records
+   : [];
 
-  document.getElementById("status").textContent =
-   "डेटा अपडेट: " + new Date().toLocaleString("hi-IN") +
-   " | कुल रिकॉर्ड: " + formatNumber(allRecords.length);
+  // पंचायत Dropdown तैयार करें
+  loadPanchayatList();
 
-  document.getElementById("total").textContent =
+  status.textContent =
+   "डेटा अपडेट: " +
+   new Date().toLocaleString("hi-IN") +
+   " | कुल रिकॉर्ड: " +
    formatNumber(allRecords.length);
-
-  const totalMandays = allRecords.reduce(
-   (sum,r)=>sum + Number(r.mandays || 0),0
-  );
-
-  document.getElementById("mandays").textContent =
-   formatNumber(totalMandays);
 
   render();
 
-  delete window[callback];
  };
 
  const script = document.createElement("script");
+
  script.id = "apiScript";
- script.src = API_URL +
+
+ script.src =
+  API_URL +
   "?callback=" + callback +
   "&t=" + Date.now();
 
  script.onerror = function(){
-  document.getElementById("status").textContent =
-   "Connection Error: Apps Script URL या Deployment जांचें।";
+
+  if(completed) return;
+
+  completed = true;
+
+  clearTimeout(requestTimer);
+
   delete window[callback];
+
+  status.textContent =
+   "Connection Error: Apps Script URL या Deployment जांचें।";
+
  };
 
+ requestTimer = setTimeout(function(){
+
+  if(completed) return;
+
+  completed = true;
+
+  delete window[callback];
+
+  status.textContent =
+   "डेटा लोड होने में समय लग रहा है। API और इंटरनेट जांचें।";
+
+ },20000);
+
  document.body.appendChild(script);
+
 }
+
+
+/* =========================================
+   PANCHAYAT DROPDOWN
+========================================= */
+
+function loadPanchayatList(){
+
+ const select =
+  document.getElementById("panchayatFilter");
+
+ const previousValue = select.value;
+
+ const panchayats = [
+  ...new Set(
+   allRecords
+    .map(r => String(r.panchayat || "").trim())
+    .filter(Boolean)
+  )
+ ].sort((a,b)=>a.localeCompare(b));
+
+ select.innerHTML = "";
+
+ const allOption = document.createElement("option");
+
+ allOption.value = "";
+ allOption.textContent = "सभी पंचायतें";
+
+ select.appendChild(allOption);
+
+ panchayats.forEach(function(name){
+
+  const option = document.createElement("option");
+
+  option.value = name;
+  option.textContent = name;
+
+  select.appendChild(option);
+
+ });
+
+ // पहले से चुनी पंचायत मौजूद हो तो वही रखें
+ if(panchayats.includes(previousValue)){
+  select.value = previousValue;
+ }else{
+  select.value = "";
+ }
+
+}
+
+
+/* =========================================
+   FILTERED RECORDS
+========================================= */
+
+function getFilteredRecords(){
+
+ const search =
+  document.getElementById("search")
+   .value.trim().toLowerCase();
+
+ const selectedPanchayat =
+  document.getElementById("panchayatFilter").value;
+
+ return allRecords.filter(function(r){
+
+  const panchayat =
+   String(r.panchayat || "").trim();
+
+  const awasId =
+   String(r.awasId || "").toLowerCase();
+
+  const workCode =
+   String(r.workCode || "").toLowerCase();
+
+  const panchayatMatch =
+   !selectedPanchayat ||
+   panchayat === selectedPanchayat;
+
+  const searchMatch =
+   !search ||
+   awasId.includes(search) ||
+   workCode.includes(search);
+
+  return panchayatMatch && searchMatch;
+
+ });
+
+}
+
+
+/* =========================================
+   LIST / GRID VIEW
+========================================= */
 
 function setView(view){
 
@@ -316,124 +560,275 @@ function setView(view){
  document.getElementById("gridBtn")
   .classList.toggle("active",view==="grid");
 
- document.getElementById("records")
-  .classList.toggle("grid",view==="grid");
-
  render();
+
 }
+
+
+/* =========================================
+   MAIN RENDER FUNCTION
+========================================= */
 
 function render(){
 
- const search = document.getElementById("search")
-  .value.trim().toLowerCase();
+ const filtered = getFilteredRecords();
 
- const filtered = allRecords.filter(r =>
-  String(r.awasId || "").toLowerCase().includes(search) ||
-  String(r.workCode || "").toLowerCase().includes(search)
- );
+ const container =
+  document.getElementById("records");
 
- const container = document.getElementById("records");
+ const selectedPanchayat =
+  document.getElementById("panchayatFilter").value;
+
  container.innerHTML = "";
 
- container.className = currentView==="grid" ? "grid" : "";
+ container.className =
+  currentView === "grid" ? "grid" : "";
+
+ // चुनी गई पंचायत के अनुसार Summary
+ document.getElementById("total").textContent =
+  formatNumber(filtered.length);
+
+ const totalMandays = filtered.reduce(
+  (sum,r)=>sum + Number(r.mandays || 0),
+  0
+ );
+
+ document.getElementById("mandays").textContent =
+  formatNumber(totalMandays);
+
+ // Status
+ if(selectedPanchayat){
+
+  document.getElementById("status").textContent =
+   selectedPanchayat +
+   " | कुल रिकॉर्ड: " +
+   formatNumber(filtered.length);
+
+ }else{
+
+  document.getElementById("status").textContent =
+   "सभी पंचायतें | कुल रिकॉर्ड: " +
+   formatNumber(filtered.length);
+
+ }
 
  if(!filtered.length){
-  container.innerHTML =
-   '<div class="empty">कोई PM Awas रिकॉर्ड नहीं मिला</div>';
+
+  const empty = document.createElement("div");
+
+  empty.className = "empty";
+
+  empty.textContent =
+   "इस पंचायत में कोई PM Awas रिकॉर्ड नहीं मिला।";
+
+  container.appendChild(empty);
+
   return;
  }
 
- filtered.forEach((r,index)=>{
+ filtered.forEach(function(r,index){
 
   const card = document.createElement("div");
+
   card.className = "card";
 
   const head = document.createElement("div");
+
   head.className = "cardhead";
 
   const no = document.createElement("span");
+
   no.className = "number";
-  no.textContent = "PM Awas #" + (r.sno || index+1);
+
+  no.textContent =
+   "PM Awas #" + (r.sno || index+1);
+
+  const panchayatTag =
+   document.createElement("span");
+
+  panchayatTag.className = "panchayat-tag";
+
+  panchayatTag.textContent =
+   r.panchayat || "पंचायत उपलब्ध नहीं";
 
   head.appendChild(no);
 
+  head.appendChild(panchayatTag);
+
+
   const idLabel = document.createElement("div");
+
   idLabel.className = "label";
+
   idLabel.textContent = "PM Awas ID";
 
+
   const id = document.createElement("div");
+
   id.className = "id";
+
   id.textContent = r.awasId || "ID उपलब्ध नहीं";
 
+
   const codeLabel = document.createElement("div");
+
   codeLabel.className = "label";
+
   codeLabel.textContent = "Work Code";
 
+
   const code = document.createElement("div");
+
   code.className = "code";
+
   code.textContent = r.workCode || "-";
 
+
   const values = document.createElement("div");
+
   values.className = "values";
 
+
   const amount = document.createElement("div");
+
   amount.className = "value";
-  amount.innerHTML =
-   '<span class="label">Sanction Amount</span>';
+
+  const amountLabel = document.createElement("span");
+
+  amountLabel.className = "label";
+
+  amountLabel.textContent = "Sanction Amount";
+
 
   const amountStrong = document.createElement("strong");
+
   amountStrong.textContent =
    "₹" + formatNumber(r.sanction);
+
+
+  amount.appendChild(amountLabel);
+
   amount.appendChild(amountStrong);
 
+
   const days = document.createElement("div");
+
   days.className = "value";
-  days.innerHTML =
-   '<span class="label">Mandays</span>';
+
+  const daysLabel = document.createElement("span");
+
+  daysLabel.className = "label";
+
+  daysLabel.textContent = "Mandays";
+
 
   const daysStrong = document.createElement("strong");
-  daysStrong.textContent = formatNumber(r.mandays);
+
+  daysStrong.textContent =
+   formatNumber(r.mandays);
+
+
+  days.appendChild(daysLabel);
+
   days.appendChild(daysStrong);
 
+
   values.appendChild(amount);
+
   values.appendChild(days);
 
+
   card.appendChild(head);
+
   card.appendChild(idLabel);
+
   card.appendChild(id);
+
   card.appendChild(codeLabel);
+
   card.appendChild(code);
+
   card.appendChild(values);
 
+
   container.appendChild(card);
+
  });
+
 }
+
+
+/* =========================================
+   EXCEL DOWNLOAD
+========================================= */
 
 function downloadExcel(){
 
- if(!allRecords.length){
-  alert("डेटा उपलब्ध नहीं है");
+ const filtered = getFilteredRecords();
+
+ if(!filtered.length){
+
+  alert("डाउनलोड के लिए डेटा उपलब्ध नहीं है।");
+
   return;
  }
 
- const rows = allRecords.map((r,i)=>({
-  "SNo.":r.sno || i+1,
-  "PM Awas ID":r.awasId,
-  "Work Code":r.workCode,
-  "Sanction Amount":r.sanction,
-  "Mandays":r.mandays
- }));
+ if(typeof XLSX === "undefined"){
+
+  alert("Excel Library लोड नहीं हुई। इंटरनेट जांचें।");
+
+  return;
+ }
+
+ const rows = filtered.map(function(r,index){
+
+  return {
+
+   "SNo.": r.sno || index+1,
+
+   "Panchayat": r.panchayat || "",
+
+   "PM Awas ID": r.awasId || "",
+
+   "Work Code": r.workCode || "",
+
+   "Sanction Amount": r.sanction || 0,
+
+   "Mandays": r.mandays || 0
+
+  };
+
+ });
 
  const ws = XLSX.utils.json_to_sheet(rows);
+
  const wb = XLSX.utils.book_new();
 
- XLSX.utils.book_append_sheet(wb,ws,"PM Awas");
+ XLSX.utils.book_append_sheet(
+  wb,
+  ws,
+  "PM Awas"
+ );
 
- XLSX.writeFile(wb,"PM-Awas-Dashboard.xlsx");
+ const selectedPanchayat =
+  document.getElementById("panchayatFilter").value;
+
+ const fileName = selectedPanchayat
+  ? "PM-Awas-" + selectedPanchayat + ".xlsx"
+  : "PM-Awas-All-Panchayat.xlsx";
+
+ XLSX.writeFile(wb,fileName);
+
 }
+
+
+/* =========================================
+   START APP
+========================================= */
 
 loadData();
 
 </script>
+
 </body>
 </html>
